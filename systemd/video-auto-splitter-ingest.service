@@ -1,0 +1,20 @@
+[Unit]
+Description=Video Auto Splitter Ingest Watcher
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/data/video-auto-splitter/app
+ExecStart=/data/video-auto-splitter/app/.venv/bin/python /data/video-auto-splitter/app/ingest_watcher.py \
+  --watch-dir /data/video-auto-splitter/incoming \
+  --work-dir /data/video-auto-splitter/working \
+  --done-dir /data/video-auto-splitter/done \
+  --failed-dir /data/video-auto-splitter/failed \
+  --output-root /data/video-auto-splitter/output \
+  --programs-csv /data/video-auto-splitter/metadata/programs.csv \
+  --performers-csv /data/video-auto-splitter/metadata/performers.csv
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
